@@ -1065,6 +1065,7 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .donation-footer{display:block;margin:28px auto 0;padding:0;border:0;text-align:center;font-size:13px;line-height:1.5;color:var(--mut);max-width:480px}
 .donation-footer .donation-button{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--mut);font:inherit;text-decoration:underline;text-underline-offset:3px;padding:12px 0}
 .donation-footer .donation-button:hover{color:var(--rot)}
+.donation-glas{height:28px;width:auto;vertical-align:middle;margin-right:6px;position:relative;top:-2px}
 </style>
 <link rel="preload" as="image" href="img/logo-klein.webp">
 </head>
@@ -1918,7 +1919,7 @@ function bindSpotifyBox(){
   const inb = $("#spIn"); if(inb) inb.onclick = spLogin;
 }
 function donationFooter(){
-  return `<footer class="donation-footer">Macht's Spaß? <button class="donation-button" id="donate">Spendier mir doch 'n lecker Kölsch!</button></footer>`;
+  return `<footer class="donation-footer"><img class="donation-glas" src="img/glas-0.webp" alt="" width="14" height="40">Macht's Spaß? <button class="donation-button" id="donate">Spendier mir doch 'n lecker Kölsch!</button></footer>`;
 }
 function donate(){
   if(DONATE_URL) window.open(DONATE_URL,"_blank","noopener");
