@@ -1028,6 +1028,12 @@ body.im-spiel .schrom-claim{display:none}
 .kamelle-jubel img{width:min(70vw,320px);height:auto;filter:drop-shadow(0 6px 10px #0003)}
 @keyframes jubel-ein{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.aufdeck-bild .deckel-neu{animation:none}.kamelle-jubel{animation:none}}
+.stage:has(.aufdeck-deckel) .hoerbar{margin:8px 0 0}
+.stage:has(.aufdeck-deckel) .check-line{padding:9px 14px;margin:5px 0}
+.aufdeck-deckel{margin:14px 0 8px}
+.aufdeck-bild{width:120px}
+.stage:has(.aufdeck-deckel) .bonus-note{display:none}
+.stage:has(.aufdeck-deckel) .kamelle-note{margin:6px 0 10px}
 </style>
 <link rel="preload" as="image" href="img/logo-klein.webp?v=3">
 </head>
@@ -1717,6 +1723,7 @@ const deckelImg=(n,team)=>`img/deckel-${teamFarbe(team)}-${Math.max(0,Math.min(1
 const schroem=n=>`${n} Schrööm`;
 const kamelleWort=n=>n===1?"Kamell":"Kamelle";
 const sek=ms=>Math.max(1,Math.floor(ms/1000));
+const sekWort=ms=>sek(ms)===1?"1 Sekunde":`${sek(ms)} Sekunden`;
 function deckel(n,label,team=0){
   const over=n>10?`<span class="deckel-plus">+${n-10}</span>`:"";
   return `<span class="deckel"><img src="${deckelImg(n,team)}" width="140" height="140" alt="${label}">${over}</span>`;
@@ -1910,8 +1917,8 @@ function bonusPanel(){
   const lines=fields.map(k=>{const on=g.bonus[k]===true;return `<button class="check-line ${on?"on":""}" data-toggle="${k}" aria-pressed="${on}"><span>${FIELD_NAMES[k]}</span><b>${on?"✓ richtig":"Richtig? Antippen"}</b></button>`;}).join("");
   let k;
   if(g.saidMs==null) k=`<p class="kamelle-note">Kein „Han ich jesaat!“, keine Kamelle.</p>`;
-  else if(g.saidMs>kamelleLimit()) k=`<p class="kamelle-note">Nach ${sek(g.saidMs)} Sekunden gesagt, zu langsam für Kamelle.</p>`;
-  else k=`<p class="kamelle-note">Nach ${sek(g.saidMs)} Sekunden gesagt.</p>`;
+  else if(g.saidMs>kamelleLimit()) k=`<p class="kamelle-note">Nach ${sekWort(g.saidMs)} gesagt, zu langsam für Kamelle.</p>`;
+  else k=`<p class="kamelle-note">Nach ${sekWort(g.saidMs)} gesagt.</p>`;
   return `<div class="bonus-box"><p class="bonus-note">${fields.length?"Was habt ihr richtig gesagt?":"Auswertung"}</p>${yearLine}${lines}${k}</div>`;
 }
 function renderGame(){
@@ -1938,7 +1945,7 @@ function renderGame(){
     if(i<Pl.cards.length){const c=Pl.cards[i];tl+=`<div class="tcard ${c===g.newCard?"new":""}"><div class="y">${c.y}</div><div class="t">${esc(c.t)}</div><div class="a">${esc(c.a)}</div></div>`;}
   }
   app.innerHTML=`
-    <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${teamFarbe(i)} ${i===g.turn?"on":""}"><span class="deckel-wrap">${deckel(progressOf(p),schroem(progressOf(p)),i)}</span><b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}</span></div>`).join("")}</div>
+    ${g.phase==="result"?"":`<div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${teamFarbe(i)} ${i===g.turn?"on":""}"><span class="deckel-wrap">${deckel(progressOf(p),schroem(progressOf(p)),i)}</span><b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}</span></div>`).join("")}</div>`}
     <div class="turn-heading"><h2>Team ${esc(Pl.name)} ist dran!</h2><span>${mode.label}</span></div>
     ${anleitung(g)}
     <div class="stage">
@@ -1949,7 +1956,7 @@ function renderGame(){
           <div class="hoer-mitte">${g.phase==="place"?'<span class="uhr" id="uhrZeit" aria-label="Hörzeit">0:00</span>':""}<div class="controls"><button class="cbtn" id="pRestart" aria-label="Von vorn abspielen">↺</button><button class="play" id="pPlay" aria-label="Abspielen">▶︎</button><button class="cbtn" id="pNext" aria-label="Nächste Audioquelle">↻</button></div></div>
         </div>
         <div class="status" id="pStatus" role="status"></div>
-        ${g.phase==="place"&&needsSay?(g.saidMs==null?'<button class="btn big said" id="said">Han ich jesaat!</button>':`<div class="said-done" role="status">✓ Nach ${sek(g.saidMs)} Sekunden gesagt</div>`):""}
+        ${g.phase==="place"&&needsSay?(g.saidMs==null?'<button class="btn big said" id="said">Han ich jesaat!</button>':`<div class="said-done" role="status">✓ Nach ${sekWort(g.saidMs)} gesagt</div>`):""}
         ${g.phase!=="place"?"":g.saidMs==null||!needsSay?(g.deck.length?`<button class="kamelle-skip" id="skip" ${Pl.kamelle<KAMELLE_SKIP?"disabled":""} aria-label="Song überspringen, kostet ${KAMELLE_SKIP} Kamelle, ihr habt ${Pl.kamelle}"><span>Song überspringen <small>kostet ${KAMELLE_SKIP} Kamelle</small></span></button>`:""):timeline?'<p class="einordnen-hinweis">Jetzt das Jahr unten im Zeitstrahl einordnen.</p>':'<button class="btn big" id="reveal">Aufdecken</button>'}
         ${below}
       </div>
@@ -2020,8 +2027,8 @@ function zumRatezug(){
   const h=$(".turn-heading"); if(!h) return scrollTo(0,0);
   scrollTo(0,Math.max(0,h.getBoundingClientRect().top+scrollY-70));
 }
-// Aufdecken: ganz nach oben, damit Kopf und Deckel zu sehen sind
-const zumAufdecken=()=>scrollTo({top:0,behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+// Aufdecken: ohne Deckelreihe, Überschrift ganz oben, damit alles bis zum großen Deckel ohne Scrollen passt
+const zumAufdecken=()=>{const h=$(".turn-heading");scrollTo(0,h?Math.max(0,h.getBoundingClientRect().top+scrollY-12):0);};
 function sayNow(){
   if(!game || game.phase!=="place" || game.saidMs!=null)return;
   game.saidMs=glasUhr.ms;renderGame();
