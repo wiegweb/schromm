@@ -1981,7 +1981,7 @@ function renderGame(){
   if(g.phase==="result"){
     below+=bonusPanel();
     const n=roundSchroem();
-    below+=`<button class="btn big" id="next">${n?`${n} ${n===1?"Schrom":"Schrööm"} eintragen`:"Weiter"}</button>`;
+    below+=`<button class="btn big" id="next">${n?`${n} ${n===1?"Schrom":"Schrööm"}`:"Weiter"}</button>`;
   }
   let tl="";
   if(!duel) for(let i=0;i<=Pl.cards.length;i++){
