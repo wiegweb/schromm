@@ -1030,12 +1030,8 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .donation-footer{border-top-color:var(--rot)}
 @media(max-width:420px){.schrom-logo{width:110px}.schrom-claim{font-size:15px}.schrom-glas{height:56px}}
 .hoerbar{display:flex;align-items:center;justify-content:center;gap:22px;margin:14px 0 6px}
-.glas-uhr{position:relative;flex:0 0 auto;padding-left:44px}
+.glas-uhr{position:relative;flex:0 0 auto}
 .glas-uhr #cardGlas{height:128px;width:auto;display:block;filter:drop-shadow(0 3px 3px #5a1a1a44)}
-.glas-uhr .bonbon{position:absolute;left:0;top:var(--mark);transform:translateY(-50%);display:flex;align-items:center;opacity:0;transition:filter .3s,opacity .3s}
-.glas-uhr.laeuft .bonbon{opacity:1}
-.glas-uhr .bonbon img{width:38px;height:auto}
-.glas-uhr.laeuft .bonbon.weg{filter:grayscale(1);opacity:.4}
 .hoer-mitte{display:flex;flex-direction:column;align-items:center;gap:6px}
 .hoer-mitte .controls{margin:0}
 .uhr{font:800 34px/1 var(--dsp);color:var(--rot);font-variant-numeric:tabular-nums}
@@ -1068,13 +1064,20 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .donation-glas{height:28px;width:auto;vertical-align:middle;margin-right:6px;position:relative;top:-2px}
 .anleitung{margin:14px 0 4px;font:700 17px/1.35 Barlow;color:var(--ink)}
 .anleitung-klein{margin:0 0 4px;font-size:13px;line-height:1.45;color:var(--mut)}
-.glas-uhr .bonbon{top:50%!important}
 .kamelle-skip{gap:12px}
 .kamelle-skip img{width:42px;height:auto}
 .kamelle-skip:disabled{border-color:var(--line);color:var(--mut);opacity:1;filter:grayscale(1);background:#fafafa}
 .kamelle-skip:disabled img{opacity:.5}
 #reveal{margin-top:8px}
 .einordnen-hinweis{margin:10px 0;text-align:center;font-weight:600;color:var(--rot)}
+body.im-spiel .schrom-claim{display:none}
+.kamelle-skip{flex-wrap:wrap}
+.kamelle-skip>span:last-child{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.kamelle-skip small{font-size:12px}
+.skip-kamelle{display:flex;align-items:center;padding-left:6px}
+.skip-kamelle:empty{display:none}
+.skip-kamelle img{width:34px;margin-left:-6px;filter:drop-shadow(0 1px 1px #0003)}
+.skip-kamelle b{margin-left:4px;font-size:13px}
 </style>
 <link rel="preload" as="image" href="img/logo-klein.webp">
 </head>
@@ -1143,7 +1146,7 @@ const RULES = [
   "<strong>Schrööm sammeln.</strong> Jedes Team hat einen Deckel. Jeder Treffer ist <b>1 Schrom</b>. Wer zuerst <b>10 Schrööm</b> hat, gewinnt.",
   "<strong>Was geraten wird.</strong> Je nach Spielart Jahr, Interpret und/oder Titel. Was auf der Karte steht, zählt nicht.",
   "<strong>Han ich jesaat!</strong> Antwort laut rufen und tippen. Der Song läuft weiter. Bei „Nur das Jahr“ zählt das Tippen auf die Lücke.",
-  "<strong>Kamelle verdienen.</strong> Fertig, bevor das Kölsch leer ist, und alles richtig: <b>1 Kamelle</b>. Das Glas leert sich bei einer Sache in 8 Sekunden, bei zwei oder drei in 15 Sekunden.",
+  "<strong>Kamelle verdienen.</strong> Fertig, bevor das Kölsch leer ist, und alles richtig: <b>1 Kamelle</b>. Das Glas leert sich bei einer Sache in 10, bei zwei in 15, bei drei in 25 Sekunden.",
   "<strong>Kamelle einsetzen.</strong> <b>2 Kamelle</b> überspringen einen Song, wenn ihr euch unsicher seid."
 ];
 
@@ -1164,7 +1167,7 @@ const SCHROEM_ZIEL = 10;
 const progressOf = p => (p.yearHits||0) + p.bonusTotal;
 const hasTimeline = () => !!roundMode().timeline;
 // Kamelle: "Han ich jesaat!" vor der Grenze gedrückt und alles richtig → 1 Kamelle
-const kamelleLimit = () => (roundMode().fields.length + (hasTimeline()?1:0)) <= 1 ? 8000 : 15000;
+const kamelleLimit = () => ({1:10000,2:15000,3:25000})[roundMode().fields.length + (hasTimeline()?1:0)] || 10000;
 const allesRichtig = () => !!game && roundMode().fields.every(k=>game.bonus[k]===true) && (!hasTimeline() || game.lastOk===true);
 const kamelleVerdient = () => !!game && game.saidMs!=null && game.saidMs<=kamelleLimit() && allesRichtig();
 const roundSchroem = () => !game ? 0 : (hasTimeline()&&game.lastOk?1:0) + roundMode().fields.filter(k=>game.bonus[k]===true).length;
@@ -1779,11 +1782,10 @@ function setGlas(){
   const i=Math.min(9,Math.floor(glasUhr.ms/kamelleLimit()*9));
   const src=`img/glas-${i}.webp`; if(!String(el.src||"").endsWith(src)) el.src=src;
   const box=el.closest?.(".glas-uhr"); if(!box) return;
-  const t=game&&game.saidMs!=null?game.saidMs:glasUhr.ms, z=$("#uhrZeit"), bb=$("#bonbon");
+  const t=game&&game.saidMs!=null?game.saidMs:glasUhr.ms, z=$("#uhrZeit");
   if(z){const s=Math.floor(t/1000);z.textContent=`0:${String(Math.min(59,s)).padStart(2,"0")}`;}
   box.classList.toggle("jesaat",!!game&&game.saidMs!=null);
   box.classList.toggle("laeuft",!!game&&game.saidMs==null&&P.state==="playing");
-  if(bb) bb.classList.toggle("weg",t>kamelleLimit());
 }
 setInterval(()=>{
   const now=Date.now(), dt=glasUhr.last?now-glasUhr.last:0; glasUhr.last=now;
@@ -1794,7 +1796,7 @@ function renderSetupIfOpen(){ if(!game && $("#setupRoot")) renderSetup(); }
 function renderSetup(){
   if(testing) cancelTests();
   clearCelebrations();listPlaying=null; stopAll(); P.song = null; P.mode = null; game = null;
-  $("#btnNew").style.display = "none";
+  $("#btnNew").style.display = "none"; document.body.classList.remove("im-spiel");
   while(setup.names.length < setup.count) setup.names.push(namesFor(setup.theme, setup.count)[setup.names.length]);
   const n = setup.count;
   const valid = songs.filter(s=>s.enabled!==false && s.a && s.t && validYear(s.y)).length;
@@ -1995,12 +1997,12 @@ function renderGame(){
         <div class="cardwrap" id="cardSlot">${face}</div>
         ${g.phase==="place"?anleitung(g):""}
         <div class="hoerbar ${g.phase==="place"?"mit-glas":""}">
-          ${g.phase==="place"?`<div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-0.webp" alt=""><span class="bonbon" id="bonbon"><img src="img/kamelle.webp" alt=""></span></div>`:""}
+          ${g.phase==="place"?`<div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-0.webp" alt=""></div>`:""}
           <div class="hoer-mitte">${g.phase==="place"?'<span class="uhr" id="uhrZeit" aria-label="Hörzeit">0:00</span>':""}<div class="controls"><button class="cbtn" id="pRestart" aria-label="Von vorn abspielen">↺</button><button class="play" id="pPlay" aria-label="Abspielen">▶︎</button><button class="cbtn" id="pNext" aria-label="Nächste Audioquelle">↻</button></div></div>
         </div>
         <div class="status" id="pStatus" role="status"></div>
         ${g.phase==="place"&&g.roundMode!=="quiz"?(g.saidMs==null?'<button class="btn big said" id="said">Han ich jesaat!</button>':`<div class="said-done" role="status">✓ Nach ${Math.max(1,Math.floor(g.saidMs/1000))} Sekunden gesagt. Der Song läuft weiter.</div>`):""}
-        ${g.phase!=="place"?"":g.saidMs==null||g.roundMode==="quiz"?(g.deck.length?`<button class="kamelle-skip" id="skip" ${Pl.kamelle<KAMELLE_SKIP?"disabled":""} aria-label="Song überspringen, kostet ${KAMELLE_SKIP} Kamelle, ihr habt ${Pl.kamelle}"><img src="img/kamelle.webp" alt="">Song überspringen<img src="img/kamelle.webp" alt=""></button>`:""):duel?'<button class="btn big" id="reveal">Aufdecken</button>':'<p class="einordnen-hinweis">Jetzt das Jahr unten im Zeitstrahl einordnen.</p>'}
+        ${g.phase!=="place"?"":g.saidMs==null||g.roundMode==="quiz"?(g.deck.length?`<button class="kamelle-skip" id="skip" ${Pl.kamelle<KAMELLE_SKIP?"disabled":""} aria-label="Song überspringen, kostet ${KAMELLE_SKIP} Kamelle, ihr habt ${Pl.kamelle}"><span class="skip-kamelle">${Pl.kamelle?Array.from({length:Math.min(Pl.kamelle,5)},()=>'<img src="img/kamelle.webp" alt="">').join(""):""}${Pl.kamelle>5?`<b>${Pl.kamelle}</b>`:""}</span><span>Song überspringen <small>${Pl.kamelle} ${Pl.kamelle===1?"Kamell":"Kamelle"}, kostet ${KAMELLE_SKIP}</small></span></button>`:""):duel?'<button class="btn big" id="reveal">Aufdecken</button>':'<p class="einordnen-hinweis">Jetzt das Jahr unten im Zeitstrahl einordnen.</p>'}
         ${below}
       </div>
       <div>
@@ -2020,7 +2022,7 @@ function renderGame(){
   app.querySelectorAll("[data-provider]").forEach(b=>b.onclick=()=>{unlockAudio();startSong(g.current,true,b.dataset.provider);renderGame();});
   on("#pPlay",togglePlay);on("#pRestart",restart);on("#pNext",nextMatch);
   on("#theCard",()=>{if(P.state==="blocked" && P.mode!=="yt")togglePlay();});
-  updatePlayerUI();placeYT();requestAnimationFrame(placeYT);setGlas();
+  updatePlayerUI();placeYT();requestAnimationFrame(placeYT);setGlas();document.body.classList.add("im-spiel");
 }
 function setBonus(field,correct){
   if(!game || game.phase!=="result" || !roundMode().fields.includes(field) || typeof correct!=="boolean")return;

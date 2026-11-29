@@ -26,14 +26,15 @@ setBonus('a',false);assert.equal(progressOf(game.players[0]),2,'correction');
 assert.equal(game.players[0].kamelle,0,'hits alone give no Kamelle');
 nextTurn();assert.equal(game.turn,1);assert.equal(Object.keys(game.bonus).length,0);
 // Kamelle: schnell + alles richtig
-init('hoer');game.saidMs=14000;place(1);setBonus('a',true);setBonus('t',true);assert(kamelleVerdient());nextTurn();assert.equal(game.players[0].kamelle,1,'fast + all right');
-init('hoer');game.saidMs=16000;place(1);setBonus('a',true);setBonus('t',true);assert(!kamelleVerdient(),'too slow for 3 aspects');
+init('hoer');game.saidMs=24000;place(1);setBonus('a',true);setBonus('t',true);assert(kamelleVerdient());nextTurn();assert.equal(game.players[0].kamelle,1,'fast + all right');
+init('hoer');game.saidMs=26000;place(1);setBonus('a',true);setBonus('t',true);assert(!kamelleVerdient(),'too slow for 3 aspects');
 init('hoer');game.saidMs=5000;place(1);setBonus('a',true);assert(!kamelleVerdient(),'not all right');
 init('hoer');place(1);setBonus('a',true);setBonus('t',true);assert(!kamelleVerdient(),'not said');
 init('hoer');game.saidMs=5000;game.current.y=1990;place(1);setBonus('a',true);setBonus('t',true);assert(!kamelleVerdient(),'wrong year');assert.equal(progressOf(game.players[0]),2,'wrong year, artist + title');
 // Modi ohne Zeitstrahl
 init('artist');place(0);assert.equal(game.phase,'place','no timeline in title mode');revealDuel();setBonus('a',true);assert.equal(game.players[0].bonusTotal,0,'supplied artist');setBonus('t',true);assert.equal(progressOf(game.players[0]),1);
-init('artist');game.saidMs=7000;revealDuel();setBonus('t',true);assert(kamelleVerdient(),'1 aspect under 8 s');game.saidMs=9000;assert(!kamelleVerdient(),'1 aspect over 8 s');
+init('artist');game.saidMs=9000;revealDuel();setBonus('t',true);assert(kamelleVerdient(),'1 aspect under 10 s');game.saidMs=11000;assert(!kamelleVerdient(),'1 aspect over 10 s');
+init('duel');game.saidMs=14000;revealDuel();setBonus('a',true);setBonus('t',true);assert(kamelleVerdient(),'2 aspects under 15 s');game.saidMs=16000;assert(!kamelleVerdient(),'2 aspects over 15 s');
 init('title');revealDuel();setBonus('t',true);assert.equal(game.players[0].bonusTotal,0,'supplied title');setBonus('a',true);assert.equal(progressOf(game.players[0]),1);
 init('duel');revealDuel();setBonus('a',true);setBonus('t',true);assert.equal(progressOf(game.players[0]),2);
 // Nur das Jahr: Tippen stoppt die Uhr
@@ -50,7 +51,7 @@ const effects=[];celebrate=kind=>effects.push(kind);init('hoer');place(0);assert
 init('hoer');game.current.y=2020;place(0);assert.equal(effects.length,3,'wrong placement has no effect');
 setup.player='deezer';assert.equal(candidatesFor(song(2000))[0].type,'deezer');setup.player='itunes';assert.equal(candidatesFor(song(2000))[0].type,'itunes');setup.player='yt';assert.equal(candidatesFor({...song(2000),yt:['test-video1']})[0].type,'yt');
 P.mode='audio';audio.currentTime=30;audio.listeners.timeupdate();assert.equal(P.state,'ended','preview capped at 30 seconds');
-console.log('PASS: Schrööm scoring per mode, first to 10, Kamelle for fast + all right (8/15 s), two-Kamelle skip, corrections, double clicks, supplied-field exclusion, preview choice/cap, reward effects, mix rotation, selected pool and reset');
+console.log('PASS: Schrööm scoring per mode, first to 10, Kamelle for fast + all right (10/15/25 s), two-Kamelle skip, corrections, double clicks, supplied-field exclusion, preview choice/cap, reward effects, mix rotation, selected pool and reset');
 `,ctx);
 
 vm.runInContext(`(async()=>{
