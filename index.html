@@ -1005,10 +1005,6 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .einordnen-hinweis{margin:10px 0;text-align:center;font-weight:600;color:var(--rot)}
 body.im-spiel .schrom-claim{display:none}
 .kamelle-skip>span:last-child{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
-.skip-kamelle{display:flex;align-items:center;padding-left:6px}
-.skip-kamelle:empty{display:none}
-.skip-kamelle img{width:34px;margin-left:-6px;filter:drop-shadow(0 1px 1px #0003)}
-.skip-kamelle b{margin-left:4px;font-size:13px}
 .anleitung-box{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
 .anleitung-box>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px;font:500 13px Barlow;color:var(--mut)}
 .anleitung-box>summary::-webkit-details-marker{display:none}
@@ -1016,6 +1012,22 @@ body.im-spiel .schrom-claim{display:none}
 .anleitung-box[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
 .anleitung-box[open]{padding-bottom:10px}
 .anleitung-box .anleitung{margin-top:0}
+.kamelle-reihe{display:flex;justify-content:center;align-items:center;gap:6px;margin:16px 0 8px}
+.k-slot{width:44px;height:auto;transform:rotate(var(--d));filter:grayscale(1);opacity:.28;transition:filter .3s,opacity .3s}
+.k-slot.voll{filter:none;opacity:1}
+.k-slot.wartet{visibility:hidden}
+.kamelle-reihe b{font-size:13px;color:var(--rot)}
+.aufdeck-deckel{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 8px}
+.k-seite{display:flex;flex-direction:column;gap:12px}
+.aufdeck-bild{position:relative;width:150px;flex:0 0 auto}
+.aufdeck-bild img{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 3px #5a1a1a33)}
+.aufdeck-bild .deckel-neu{position:absolute;inset:0;animation:strich-zeichnen .9s .35s ease-out both}
+@keyframes strich-zeichnen{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.kamelle-jubel{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;background:#fff8;animation:jubel-ein .35s ease-out}
+.kamelle-jubel b{font:800 46px var(--dsp);color:var(--rot);letter-spacing:.02em;text-shadow:0 2px 0 #fff}
+.kamelle-jubel img{width:min(70vw,320px);height:auto;filter:drop-shadow(0 6px 10px #0003)}
+@keyframes jubel-ein{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.aufdeck-bild .deckel-neu{animation:none}.kamelle-jubel{display:none}}
 </style>
 <link rel="preload" as="image" href="img/logo-klein.webp?v=3">
 </head>
@@ -1497,7 +1509,7 @@ function renderPlayerSelection(){
 }
 function playerAlternatives(song){
   const active=P.provider||setup.player;
-  return `<div class="player-alternatives"><p class="hint">Andere Wiedergabe</p><div class="alternative-buttons">${Object.entries(PLAYERS).filter(([id])=>id!==active).map(([id,p])=>`<button class="text-button" data-provider="${id}" ${id==='sp'&&!spConnected()?'disabled':''}>${p.name}${isPreview(id)?' (30 Sek.)':''}</button>`).join("")}</div>
+  return `<div class="player-alternatives"><p class="hint">Anderer Player</p><div class="alternative-buttons">${Object.entries(PLAYERS).filter(([id])=>id!==active).map(([id,p])=>`<button class="text-button" data-provider="${id}" ${id==='sp'&&!spConnected()?'disabled':''}>${p.name}${isPreview(id)?' (30 Sek.)':''}</button>`).join("")}</div>
     <a class="hint" href="${esc(providerLink(active,song))}" target="_blank" rel="noopener">In ${PLAYERS[active].name} öffnen ↗</a><p class="hint">Beim Öffnen im Dienst können Titel und Interpret sichtbar sein.</p></div>`;
 }
 function clearCelebrations(){document.querySelectorAll('.celebration').forEach(el=>el.remove());}
@@ -1678,7 +1690,7 @@ function updatePlayerUI(){
   if(btn){ btn.setAttribute("aria-label", st==="playing" ? "Pausieren" : "Abspielen"); btn.textContent = st==="playing" ? "❚❚" : "▶︎"; btn.disabled = st==="none"; }
   if(lab){
     const src = playingSource() ? " · " + playingSource() : "";
-    lab.textContent = ({ idle:"", loading:"lädt …", playing:"läuft"+src, paused:"Pause"+src, ended:"vorbei – ▶︎ für nochmal", blocked:"tippen zum Starten", none:P.provider==="sp"&&!spConnected()?"Spotify zuerst unter Playerauswahl verbinden":"Keine Wiedergabe verfügbar – Alternative unter „Andere Wiedergabe“" })[st] || "";
+    lab.textContent = ({ idle:"", loading:"lädt …", playing:"läuft"+src, paused:"Pause"+src, ended:"vorbei – ▶︎ für nochmal", blocked:"tippen zum Starten", none:P.provider==="sp"&&!spConnected()?"Spotify zuerst unter Playerauswahl verbinden":"Keine Wiedergabe verfügbar – Alternative unter „Anderen Player für Wiedergabe verwenden“" })[st] || "";
     if(P.mode==="audio" && st==="playing") lab.textContent = "läuft · "+playingSource()+" (max. 30 Sekunden)";
   }
   
@@ -1691,6 +1703,7 @@ function placeYT(){
   Object.assign(ytHost.style, { left:(r.left+scrollX+2)+"px", top:(r.top+scrollY+2)+"px", width:Math.max(200,r.width-4)+"px", height:Math.max(200,r.height-4)+"px" });
 }
 addEventListener("resize", ()=>requestAnimationFrame(placeYT));
+if(typeof ResizeObserver!=="undefined") new ResizeObserver(()=>requestAnimationFrame(placeYT)).observe(app);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(placeYT);
 
 /* =========================================================
@@ -1841,7 +1854,7 @@ function renderSpotifyBox(){
   if(spConnected()){
     const st = SP.failed ? `⚠︎ ${esc(SP.err||"Problem")}` : SP.ready ? "✓ bereit" : "lädt beim ersten Song …";
     return `<p style="margin:0 0 10px"><b>Spotify verbunden</b>${SP.user?` als ${esc(SP.user)}`:""}. <span class="mut">${st}</span></p>
-      <p class="hint">Songs laufen über Spotify, ab Anfang, 90 Sekunden. Alternativen findet ihr im Spiel unter „Andere Wiedergabe“.</p>
+      <p class="hint">Songs laufen über Spotify, ab Anfang, 90 Sekunden. Alternativen findet ihr im Spiel unter „Anderen Player für Wiedergabe verwenden“.</p>
       <button class="btn sm ghost" id="spOut">Spotify trennen</button>`;
   }
   return `<p class="hint" style="margin-top:0">Mit <b>Spotify Premium</b> könnt ihr direkt hier hören. Einmalig verknüpfen:</p>
@@ -1885,7 +1898,8 @@ function draw(){
   if(!game.deck.length) return endGame(true);
   if(setup.mode==="mix" && !game.modeBag.length) game.modeBag=shuffle(["hoer","artist","title"]);
   game.roundMode=setup.mode==="mix"?game.modeBag.pop():setup.mode;
-  Object.assign(game,{current:game.deck.pop(),phase:"place",lastSlot:null,lastOk:null,bonus:{},newCard:null,saidMs:null});
+  Object.assign(game,{current:game.deck.pop(),phase:"place",lastSlot:null,lastOk:null,bonus:{},newCard:null,saidMs:null,kamelleGeflogen:false});
+  game.deckelN=progressOf(game.players[game.turn]);
   glasUhr.ms=0;glasUhr.last=Date.now();
   renderGame(); app.focus({preventScroll:true}); scrollTo(0,0);
   startSong(game.current,true);
@@ -1916,6 +1930,7 @@ function renderGame(){
     below+=bonusPanel();
     const n=roundSchroem();
     below+=`<button class="btn big" id="next">${n?schroem(n):"Weiter"}</button>`;
+    below+=aufdeckDeckel(g,Pl);
   }
   let tl="";
   if(timeline) for(let i=0;i<=Pl.cards.length;i++){
@@ -1936,25 +1951,24 @@ function renderGame(){
         </div>
         <div class="status" id="pStatus" role="status"></div>
         ${g.phase==="place"&&needsSay?(g.saidMs==null?'<button class="btn big said" id="said">Han ich jesaat!</button>':`<div class="said-done" role="status">✓ Nach ${sek(g.saidMs)} Sekunden gesagt</div>`):""}
-        ${g.phase!=="place"?"":g.saidMs==null||!needsSay?(g.deck.length?`<button class="kamelle-skip" id="skip" ${Pl.kamelle<KAMELLE_SKIP?"disabled":""} aria-label="Song überspringen, kostet ${KAMELLE_SKIP} Kamelle, ihr habt ${Pl.kamelle}"><span class="skip-kamelle">${[-14,9,-4,16,-10].slice(0,Math.min(Pl.kamelle,5)).map(d=>`<img src="img/kamelle.webp?v=2" alt="" style="transform:rotate(${d}deg)">`).join("")}${Pl.kamelle>5?`<b>${Pl.kamelle}</b>`:""}</span><span>Song überspringen <small>${Pl.kamelle} ${kamelleWort(Pl.kamelle)}, kostet ${KAMELLE_SKIP}</small></span></button>`:""):timeline?'<p class="einordnen-hinweis">Jetzt das Jahr unten im Zeitstrahl einordnen.</p>':'<button class="btn big" id="reveal">Aufdecken</button>'}
+        ${g.phase!=="place"?"":g.saidMs==null||!needsSay?(g.deck.length?`<button class="kamelle-skip" id="skip" ${Pl.kamelle<KAMELLE_SKIP?"disabled":""} aria-label="Song überspringen, kostet ${KAMELLE_SKIP} Kamelle, ihr habt ${Pl.kamelle}"><span>Song überspringen <small>kostet ${KAMELLE_SKIP} Kamelle</small></span></button>`:""):timeline?'<p class="einordnen-hinweis">Jetzt das Jahr unten im Zeitstrahl einordnen.</p>':'<button class="btn big" id="reveal">Aufdecken</button>'}
         ${below}
       </div>
       <div>
         ${timeline?`<div class="timeline" tabindex="0" aria-label="Zeitstrahl, seitlich scrollbar">${tl}</div>`:""}
-        <details class="box more" style="margin-top:14px"><summary>Andere Wiedergabe <small>${g.deck.length} Songs im Stapel</small></summary>
+        ${g.phase==="place"?`${kamelleReihe(Pl.kamelle)}<details class="box more"><summary>Anderen Player für Wiedergabe verwenden <small>${g.deck.length} Songs im Stapel</small></summary>
           ${playerAlternatives(s)}
-          ${g.phase==="result" && P.title?`<p class="hint">Gespielt: ${esc(P.title)}${P.link?` · <a href="${esc(P.link)}" target="_blank" rel="noopener">öffnen</a>`:""}</p>`:""}
-        </details>
+        </details>`:""}
       </div>
     </div>`;
   app.querySelectorAll(".slot[data-i]").forEach(b=>b.onclick=()=>place(+b.dataset.i));
   const on=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
-  on("#skip",skipSong);const anl=$("#anleitung");if(anl)anl.ontoggle=()=>{game.anleitungZu=!anl.open;};on("#said",sayNow);
+  on("#skip",skipSong);const anl=$("#anleitung");if(anl)anl.ontoggle=()=>{game.anleitungZu=!anl.open;placeYT();};on("#said",sayNow);
   app.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>setBonus(b.dataset.toggle,game.bonus[b.dataset.toggle]!==true));on("#next",nextTurn);on("#reveal",revealDuel);
   app.querySelectorAll("[data-provider]").forEach(b=>b.onclick=()=>{unlockAudio();startSong(g.current,true,b.dataset.provider);renderGame();});
   on("#pPlay",togglePlay);on("#pRestart",restart);on("#pNext",nextMatch);
   on("#theCard",()=>{if(P.state==="blocked" && P.mode!=="yt")togglePlay();});
-  updatePlayerUI();placeYT();requestAnimationFrame(placeYT);document.body.classList.add("im-spiel");
+  updatePlayerUI();placeYT();requestAnimationFrame(placeYT);kamelleFlug();if(g.phase==="result")g.deckelN=progressOf(Pl);document.body.classList.add("im-spiel");
 }
 function setBonus(field,correct){
   if(!game || game.phase!=="result" || !roundMode().fields.includes(field) || typeof correct!=="boolean")return;
@@ -1962,6 +1976,34 @@ function setBonus(field,correct){
   game.bonus[field]=correct;Pl.bonusTotal+=delta;
   renderGame();if(delta>0)celebrate("candy");
   const choice=app.querySelector(`[data-toggle="${field}"]`);if(choice)choice.focus({preventScroll:true});
+}
+const KAMELLE_SLOTS=6;
+function kamelleSlot(i,voll,extra=""){const d=[-14,9,-4,16,-10,6][i%6];return `<img class="k-slot ${voll?"voll":""} ${extra}" src="img/kamelle.webp?v=2" alt="" style="--d:${d}deg">`;}
+function kamelleReihe(n){return `<div class="kamelle-reihe" role="img" aria-label="${n} ${kamelleWort(n)}">${Array.from({length:KAMELLE_SLOTS},(_,i)=>kamelleSlot(i,i<n)).join("")}${n>KAMELLE_SLOTS?`<b>+${n-KAMELLE_SLOTS}</b>`:""}</div>`;}
+function aufdeckDeckel(g,Pl){
+  const n=progressOf(Pl), vorher=Math.min(g.deckelN??n,n), neu=kamelleVerdient(), k=Pl.kamelle+(neu?1:0), team=g.turn;
+  const slot=i=>kamelleSlot(i,i<k,neu&&i===Pl.kamelle&&!g.kamelleGeflogen?"wartet":"");
+  const strich=n>vorher?`<img class="deckel-neu" src="${deckelImg(n,team)}" alt="">`:"";
+  return `<div class="aufdeck-deckel" role="img" aria-label="${schroem(n)}, ${k} ${kamelleWort(k)}"><div class="k-seite">${[0,1,2].map(slot).join("")}</div><div class="aufdeck-bild"><img src="${deckelImg(strich?vorher:n,team)}" alt="">${strich}</div><div class="k-seite">${[3,4,5].map(slot).join("")}</div></div>`;
+}
+// Verdiente Kamelle: groß in der Mitte mit „KAMELLE!!“, fliegt dann schrumpfend in den nächsten freien Platz
+function kamelleFlug(){
+  const g=game; if(!g||g.phase!=="result") return;
+  if(!kamelleVerdient()){g.kamelleGeflogen=false;return;}
+  if(g.kamelleGeflogen) return;
+  g.kamelleGeflogen=true;
+  const ziel=$(".k-slot.wartet"); if(!ziel) return;
+  if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches){ziel.classList.remove("wartet");return;}
+  const box=document.createElement("div");box.className="kamelle-jubel";box.setAttribute("aria-hidden","true");
+  box.innerHTML='<b>KAMELLE!!</b><img src="img/kamelle.webp?v=2" alt="">';document.body.appendChild(box);
+  $(".aufdeck-deckel")?.scrollIntoView({block:"center",behavior:"smooth"});
+  setTimeout(()=>{
+    const img=box.querySelector("img"), a=img.getBoundingClientRect(), z=ziel.getBoundingClientRect();
+    box.animate([{background:"#fff8"},{background:"#fff0"}],{duration:500,fill:"forwards"});
+    box.querySelector("b").animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"});
+    img.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${z.left+z.width/2-(a.left+a.width/2)}px,${z.top+z.height/2-(a.top+a.height/2)}px) scale(${z.width/a.width})`}],{duration:750,easing:"cubic-bezier(.55,0,.35,1)",fill:"forwards"})
+      .onfinish=()=>{ziel.classList.remove("wartet");box.remove();};
+  },1100);
 }
 function anleitung(g){
   const m=roundMode(), was=m.fields.length===2?"Interpret und Titel":m.fields.map(k=>FIELD_NAMES[k]).join(" und ");
