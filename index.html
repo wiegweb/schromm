@@ -7,7 +7,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <meta name="theme-color" content="#b3121f">
-<meta name="description" content="Kölsche Songs hören, raten und Schrööm sammeln.">
+<meta name="description" content="Kölsche Tön &amp; Schrööm: Songs hören, raten und Schrööm sammeln.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1067,8 +1067,9 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 </head>
 <body>
 <div class="topbar"><header class="schrom-header">
-  <div class="brand header-accessible"><div class="logo"><h1 id="gameName"></h1></div></div>
+  <div class="brand header-accessible"><div class="logo"><h1 id="gameName"></h1></div><p class="header-subtitle">Kölsche Tön &amp; Schrööm</p></div>
   <img class="schrom-logo" src="img/logo-klein.webp" width="300" height="200" alt="" aria-hidden="true">
+  <div class="schrom-claim" aria-hidden="true">Kölsche Tön &amp; Schrööm</div>
   <nav class="nav header-actions" aria-label="Spielaktionen">
     <button class="ib" id="btnNew" style="display:none">Neu</button>
     <button class="ib header-help" id="btnRules" type="button" aria-label="Spielregeln und Hilfe öffnen" title="Spielregeln und Hilfe öffnen">?</button>
@@ -1793,8 +1794,6 @@ function renderSetup(){
         <div class="chips" style="margin-top:14px">${Object.entries(THEMES).map(([k,t])=>`<button class="chip ${setup.theme===k?"on":""}" data-th="${k}">${t.label}</button>`).join("")}</div>
         <div class="names deckel-names" style="margin-top:14px">${setup.names.slice(0,n).map((nm,i)=>`<label class="deckel-name team-${teamFarbe(i)}">${deckel(0,"","",i)}<input type="text" data-i="${i}" aria-label="Name Team ${i+1}" value="${esc(nm)}" maxlength="22"></label>`).join("")}</div>
       </div>
-      <button class="btn red big" id="start">Opjepass!</button>
-      <p class="selection-warning" id="selectionWarning" hidden></p>
       <details class="box" id="dOpts" ${setupOpen.opts?"open":""}><summary>Spielart <small>${MODES[setup.mode].label}</small></summary>
         <div class="mode-grid" id="modeSeg">${Object.entries(MODES).map(([key,mode])=>`<button data-m="${key}" aria-pressed="${setup.mode===key}" class="${setup.mode===key?"on":""}">${mode.label}</button>`).join("")}</div>
         <p class="hint">${MODES[setup.mode].hint}</p>
@@ -1810,6 +1809,8 @@ function renderSetup(){
         <div class="song-selection" id="songSelection"></div>
         <div class="selection-footer"><button class="text-button" id="testAll">Alle testen</button><button class="text-button" id="backupSongs">Liste sichern</button></div>
       </details>
+      <button class="btn red big" id="start">Opjepass!</button>
+      <p class="selection-warning" id="selectionWarning" hidden></p>
     </div>
     ${donationFooter()}
   </div>`;
