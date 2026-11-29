@@ -1009,15 +1009,12 @@ body.im-spiel .schrom-claim{display:none}
 .skip-kamelle:empty{display:none}
 .skip-kamelle img{width:34px;margin-left:-6px;filter:drop-shadow(0 1px 1px #0003)}
 .skip-kamelle b{margin-left:4px;font-size:13px}
-.anleitung-box{margin:12px 0 2px}
-.anleitung-box>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px 6px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:600 14px Barlow;color:var(--rot)}
-.anleitung-box>summary:hover{border-color:var(--rot)}
+.anleitung-box{margin:12px 0 4px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.anleitung-box>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px;font:500 13px Barlow;color:var(--mut)}
 .anleitung-box>summary::-webkit-details-marker{display:none}
-.anleitung-box>summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
-.anleitung-box[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
-.anleitung-box .wenn-auf,.anleitung-box[open] .wenn-zu{display:none}
-.anleitung-box[open] .wenn-auf{display:inline}
-.anleitung-box[open]>summary{margin-bottom:10px}
+.anleitung-box>summary::before{content:"˅";font-size:15px;line-height:1;position:relative;top:-2px}
+.anleitung-box[open]>summary::before{content:"˄";top:3px}
+.anleitung-box[open]{padding-bottom:10px}
 .anleitung-box .anleitung{margin-top:0}
 </style>
 <link rel="preload" as="image" href="img/logo-klein.webp?v=3">
@@ -1971,7 +1968,7 @@ function anleitung(g){
   const tun=!m.fields.length?"Das Jahr schnell im Zeitstrahl einordnen!"
     :`${was} laut nennen,<br>dann schnell auf „Han ich jesaat!“ tippen!${m.timeline?"<br>Danach das Jahr einordnen.":""}`;
   const loesung=m.timeline?"Lösung: einordnen":"Lösung: „Aufdecken“";
-  return `<details class="anleitung-box" id="anleitung" ${g.anleitungZu?"":"open"}><summary><span class="wenn-zu">Anleitung einblenden</span><span class="wenn-auf">Anleitung ausblenden</span></summary><p class="anleitung">${tun}</p><p class="anleitung-klein">Seid ihr fertig, bevor das Kölsch leer ist, und ist alles richtig (${loesung}), gibt's 1 Kamelle. ${KAMELLE_SKIP} Kamelle überspringen einen Song, wenn ihr euch unsicher seid.</p></details>`;
+  return `<details class="anleitung-box" id="anleitung" ${g.anleitungZu?"":"open"}><summary>So geht's</summary><p class="anleitung">${tun}</p><p class="anleitung-klein">Seid ihr fertig, bevor das Kölsch leer ist, und ist alles richtig (${loesung}), gibt's 1 Kamelle. ${KAMELLE_SKIP} Kamelle überspringen einen Song, wenn ihr euch unsicher seid.</p></details>`;
 }
 function sayNow(){
   if(!game || game.phase!=="place" || game.saidMs!=null)return;
