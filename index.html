@@ -1901,7 +1901,7 @@ function draw(){
   Object.assign(game,{current:game.deck.pop(),phase:"place",lastSlot:null,lastOk:null,bonus:{},newCard:null,saidMs:null,kFlug:null});
   game.deckelN=progressOf(game.players[game.turn]);
   glasUhr.ms=0;glasUhr.last=Date.now();
-  renderGame(); app.focus({preventScroll:true}); scrollTo(0,0);
+  renderGame(); app.focus({preventScroll:true}); zumRatezug();
   startSong(game.current,true);
 }
 function bonusPanel(){
@@ -2015,13 +2015,20 @@ function anleitung(g){
   const loesung=m.timeline?"Lösung: einordnen":"Lösung: „Aufdecken“";
   return `<details class="anleitung-box" id="anleitung" ${g.anleitungZu?"":"open"}><summary>So geht's</summary><p class="anleitung">${tun}</p><p class="anleitung-klein">Seid ihr fertig, bevor das Kölsch leer ist, und ist alles richtig (${loesung}), gibt's 1 Kamelle. ${KAMELLE_SKIP} Kamelle überspringen einen Song, wenn ihr euch unsicher seid.</p></details>`;
 }
+// Ratezug: „Team … ist dran!“ nach oben, darüber nur noch die Namen der Deckel
+function zumRatezug(){
+  const h=$(".turn-heading"); if(!h) return scrollTo(0,0);
+  scrollTo(0,Math.max(0,h.getBoundingClientRect().top+scrollY-70));
+}
+// Aufdecken: ganz nach oben, damit Kopf und Deckel zu sehen sind
+const zumAufdecken=()=>scrollTo({top:0,behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 function sayNow(){
   if(!game || game.phase!=="place" || game.saidMs!=null)return;
   game.saidMs=glasUhr.ms;renderGame();
 }
 function revealDuel(){
   if(!game || game.phase!=="place" || hasTimeline())return;
-  game.phase="result";renderGame();
+  game.phase="result";renderGame();zumAufdecken();
 }
 function place(i){
   if(!game || !hasTimeline() || game.phase!=="place" || !Number.isInteger(i) || i<0 || i>game.players[game.turn].cards.length)return;
@@ -2030,7 +2037,7 @@ function place(i){
   if(!roundMode().fields.length && g.saidMs==null) g.saidMs=glasUhr.ms;
   Object.assign(g,{lastSlot:i,lastOk:ok,phase:"result",newCard:null});
   if(ok){c.splice(i,0,g.current);g.newCard=g.current;Pl.yearHits=(Pl.yearHits||0)+1;}
-  renderGame();if(ok)celebrate("confetti");
+  renderGame();zumAufdecken();if(ok)celebrate("confetti");
 }
 function skipSong(){
   if(!game || game.phase!=="place" || !game.deck.length)return;
