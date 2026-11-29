@@ -1062,6 +1062,9 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .team-rot{--team:var(--rot)}.team-lila{--team:var(--lila)}
 .tdeckel.on b{color:var(--team)}
 .deckel-name input:focus{border-color:var(--team)}
+.donation-footer{display:block;margin:28px auto 0;padding:0;border:0;text-align:center;font-size:13px;line-height:1.5;color:var(--mut);max-width:480px}
+.donation-footer .donation-button{display:inline;min-height:0;padding:0;border:0;background:none;color:var(--mut);font:inherit;text-decoration:underline;text-underline-offset:3px;padding:12px 0}
+.donation-footer .donation-button:hover{color:var(--rot)}
 </style>
 <link rel="preload" as="image" href="img/logo-klein.webp">
 </head>
@@ -1794,7 +1797,7 @@ function renderSetup(){
         <div class="chips" style="margin-top:14px">${Object.entries(THEMES).map(([k,t])=>`<button class="chip ${setup.theme===k?"on":""}" data-th="${k}">${t.label}</button>`).join("")}</div>
         <div class="names deckel-names" style="margin-top:14px">${setup.names.slice(0,n).map((nm,i)=>`<label class="deckel-name team-${teamFarbe(i)}">${deckel(0,"","",i)}<input type="text" data-i="${i}" aria-label="Name Team ${i+1}" value="${esc(nm)}" maxlength="22"></label>`).join("")}</div>
       </div>
-      <details class="box" id="dOpts" ${setupOpen.opts?"open":""}><summary>Spielart <small>${MODES[setup.mode].label}</small></summary>
+      <details class="box" id="dOpts" ${setupOpen.opts?"open":""}><summary>Spielart auswählen <small>${MODES[setup.mode].label}</small></summary>
         <div class="mode-grid" id="modeSeg">${Object.entries(MODES).map(([key,mode])=>`<button data-m="${key}" aria-pressed="${setup.mode===key}" class="${setup.mode===key?"on":""}">${mode.label}</button>`).join("")}</div>
         <p class="hint">${MODES[setup.mode].hint}</p>
         <p class="hint">Wer zuerst 10 Schrööm hat, gewinnt. ${valid} Songs im Stapel.</p>
@@ -1915,7 +1918,7 @@ function bindSpotifyBox(){
   const inb = $("#spIn"); if(inb) inb.onclick = spLogin;
 }
 function donationFooter(){
-  return `<footer class="donation-footer"><div><strong>Hät et Spass jemaht?</strong><p>Dann spendier mir e lecker Kölsch.</p></div><button class="donation-button" id="donate">🍺 Kölsch spendiere!</button></footer>`;
+  return `<footer class="donation-footer">Macht's Spaß? <button class="donation-button" id="donate">Spendier mir doch 'n lecker Kölsch!</button></footer>`;
 }
 function donate(){
   if(DONATE_URL) window.open(DONATE_URL,"_blank","noopener");
