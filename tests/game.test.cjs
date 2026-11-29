@@ -38,7 +38,11 @@ init('duel');game.saidMs=14000;revealDuel();setBonus('a',true);setBonus('t',true
 init('title');revealDuel();setBonus('t',true);assert.equal(game.players[0].bonusTotal,0,'supplied title');setBonus('a',true);assert.equal(progressOf(game.players[0]),1);
 init('duel');revealDuel();setBonus('a',true);setBonus('t',true);assert.equal(progressOf(game.players[0]),2);
 // Nur das Jahr: Tippen stoppt die Uhr
-init('quiz');glasUhr.ms=6000;place(1);assert.equal(game.saidMs,6000);assert(kamelleVerdient());setBonus('a',true);assert.equal(progressOf(game.players[0]),1);
+init('quiz');glasUhr.ms=4000;place(1);assert.equal(game.saidMs,4000);assert(kamelleVerdient(),'year only under 5 s');
+init('quiz');glasUhr.ms=6000;place(1);assert(!kamelleVerdient(),'year only over 5 s with start card only');
+init('quiz');game.players[0].cards.push(song(2010),song(2020),song(2030));glasUhr.ms=7500;place(0);assert(kamelleVerdient(),'4 cards: 8 s');glasUhr.ms=0;
+init('quiz');game.players[0].cards.push(...Array.from({length:9},(_,i)=>song(2001+i)));assert.equal(kamelleLimit(),10000,'capped at 10 s');
+init('quiz');glasUhr.ms=4000;place(1);setBonus('a',true);assert.equal(progressOf(game.players[0]),1);
 // Sieg bei 10
 init('hoer');result=null;game.players[0].yearHits=9;place(1);nextTurn();assert.equal(result.winner.name,'A','10 Schrööm wins');
 init('duel');result=null;game.players[0].bonusTotal=9;revealDuel();setBonus('a',true);nextTurn();assert.equal(result.winner.name,'A');

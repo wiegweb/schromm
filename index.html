@@ -1102,7 +1102,7 @@ const RULES = [
   "<strong>Schrööm sammeln.</strong> Jedes Team hat einen Deckel. Jeder Treffer ist <b>1 Schrööm</b>. Wer zuerst <b>10 Schrööm</b> hat, gewinnt.",
   "<strong>Was geraten wird.</strong> Je nach Spielart Jahr, Interpret und/oder Titel. Was auf der Karte steht, zählt nicht.",
   "<strong>Han ich jesaat!</strong> Antwort laut rufen und tippen. Der Song läuft weiter. Bei „Nur das Jahr“ zählt das Tippen auf die Lücke.",
-  "<strong>Kamelle verdienen.</strong> Fertig, bevor das Kölsch leer ist, und alles richtig: <b>1 Kamelle</b>. Das Glas leert sich bei einer geforderten Antwort in 10, bei zwei in 15, bei drei in 25 Sekunden.",
+  "<strong>Kamelle verdienen.</strong> Fertig, bevor das Kölsch leer ist, und alles richtig: <b>1 Kamelle</b>. Das Glas leert sich bei einer geforderten Antwort in 10, bei zwei in 15, bei drei in 25 Sekunden. Bei „Nur das Jahr“ in 5 Sekunden, mit jeder Karte im Zeitstrahl 1 Sekunde mehr (höchstens 10).",
   "<strong>Kamelle einsetzen.</strong> <b>2 Kamelle</b> überspringen einen Song, wenn ihr euch unsicher seid."
 ];
 
@@ -1122,7 +1122,11 @@ const SCHROEM_ZIEL = 10;
 const progressOf = p => (p.yearHits||0) + p.bonusTotal;
 const hasTimeline = () => !!roundMode().timeline;
 // Kamelle: "Han ich jesaat!" vor der Grenze gedrückt und alles richtig → 1 Kamelle
-const kamelleLimit = () => ({1:10000,2:15000,3:25000})[roundMode().fields.length + (hasTimeline()?1:0)] || 10000;
+// Nur das Jahr: 5 s, je weitere Karte im Zeitstrahl 1 s mehr (höchstens 10 s); sonst 10/15/25 s je nach Anzahl der Antworten
+const kamelleLimit = () => {
+  if(!roundMode().fields.length){const n=game?game.players[game.turn].cards.length-(game.newCard?1:0):1;return 5000+1000*Math.min(5,Math.max(0,n-1));}
+  return ({1:10000,2:15000,3:25000})[roundMode().fields.length + (hasTimeline()?1:0)] || 10000;
+};
 const allesRichtig = () => !!game && roundMode().fields.every(k=>game.bonus[k]===true) && (!hasTimeline() || game.lastOk===true);
 const kamelleVerdient = () => !!game && game.saidMs!=null && game.saidMs<=kamelleLimit() && allesRichtig();
 const roundSchroem = () => !game ? 0 : (hasTimeline()&&game.lastOk?1:0) + roundMode().fields.filter(k=>game.bonus[k]===true).length;

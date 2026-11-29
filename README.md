@@ -21,7 +21,7 @@ Den Zeitstrahl gibt es nur, wenn das Jahr geraten wird. Die Startkarte zählt ni
 
 ## Kamelle und Hör-Uhr
 
-Neben den Play-Knöpfen steht ein Kölsch, darüber laufen die Sekunden mit. Es leert sich bis zur Kamelle-Grenze: 10 Sekunden bei einer geforderten Antwort, 15 Sekunden bei zwei, 25 Sekunden bei drei (Klassisch, Mix-Runden mit Zeitstrahl).
+Neben den Play-Knöpfen steht ein Kölsch, darüber laufen die Sekunden mit. Es leert sich bis zur Kamelle-Grenze: 10 Sekunden bei einer geforderten Antwort, 15 Sekunden bei zwei, 25 Sekunden bei drei (Klassisch, Mix-Runden mit Zeitstrahl). Bei „Nur das Jahr“ 5 Sekunden, je weitere Karte im Zeitstrahl 1 Sekunde mehr, höchstens 10.
 
 - Unter der Karte steht die Anleitung zur Spielart, darunter dezent die Kamelle-Regel.
 - Antwort rufen und **„Han ich jesaat!“** tippen. Der Song läuft weiter. Bei „Nur das Jahr“ zählt das Tippen auf die Lücke.
