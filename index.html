@@ -7,7 +7,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <meta name="theme-color" content="#b3121f">
-<meta name="description" content="Welche Session war dat noch ens? Kölsche Songs hören, raten und Schrööm sammeln.">
+<meta name="description" content="Kölsche Songs hören, raten und Schrööm sammeln.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1067,9 +1067,8 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 </head>
 <body>
 <div class="topbar"><header class="schrom-header">
-  <div class="brand header-accessible"><div class="logo"><h1 id="gameName"></h1></div><p class="header-subtitle">Welche Session war dat noch ens?</p></div>
+  <div class="brand header-accessible"><div class="logo"><h1 id="gameName"></h1></div></div>
   <img class="schrom-logo" src="img/logo-klein.webp" width="300" height="200" alt="" aria-hidden="true">
-  <div class="schrom-claim" aria-hidden="true">Welche Session war dat noch ens?</div>
   <nav class="nav header-actions" aria-label="Spielaktionen">
     <button class="ib" id="btnNew" style="display:none">Neu</button>
     <button class="ib header-help" id="btnRules" type="button" aria-label="Spielregeln und Hilfe öffnen" title="Spielregeln und Hilfe öffnen">?</button>
@@ -1789,7 +1788,8 @@ function renderSetup(){
   <div class="setup" id="setupRoot">
     <div class="stack">
       <div class="box">
-        <div class="stepper"><button id="minus" aria-label="Weniger Teams" ${n<=1?"disabled":""}>−</button><b>${n}</b><button id="plus" aria-label="Mehr Teams" ${n>=6?"disabled":""}>+</button><span class="hint" style="margin-left:auto">bis zu 6 Teams</span></div>
+        <label class="l">Teams auswählen</label>
+        <div class="stepper"><button id="minus" aria-label="Weniger Teams" ${n<=1?"disabled":""}>−</button><b>${n}</b><button id="plus" aria-label="Mehr Teams" ${n>=6?"disabled":""}>+</button></div>
         <div class="chips" style="margin-top:14px">${Object.entries(THEMES).map(([k,t])=>`<button class="chip ${setup.theme===k?"on":""}" data-th="${k}">${t.label}</button>`).join("")}</div>
         <div class="names deckel-names" style="margin-top:14px">${setup.names.slice(0,n).map((nm,i)=>`<label class="deckel-name team-${teamFarbe(i)}">${deckel(0,"","",i)}<input type="text" data-i="${i}" aria-label="Name Team ${i+1}" value="${esc(nm)}" maxlength="22"></label>`).join("")}</div>
       </div>
