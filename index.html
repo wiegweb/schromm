@@ -1693,7 +1693,7 @@ let setupOpen = { opts:false, music:false, songs:false };
 function namesFor(theme, n){ const base = (THEMES[theme]||{}).names || []; return Array.from({length:n}, (_,i)=> base[i] || ("Team " + (i+1))); }
 const TEAM_FARBEN=["rot","lila","gruen"];
 const teamFarbe=i=>TEAM_FARBEN[i%TEAM_FARBEN.length];
-const deckelImg=(n,team)=>`img/deckel-${teamFarbe(team)}-${Math.max(0,Math.min(10,n))}.svg`;
+const deckelImg=(n,team)=>`img/deckel-${teamFarbe(team)}-${Math.max(0,Math.min(10,n))}.webp?v=4`;
 const schroem=n=>`${n} Schrööm`;
 const kamelleWort=n=>n===1?"Kamell":"Kamelle";
 const sek=ms=>Math.max(1,Math.floor(ms/1000));

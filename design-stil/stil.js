@@ -113,4 +113,14 @@ function logo(){
 <text x="160" y="152" text-anchor="middle" font-family="Lobster, 'Brush Script MT', cursive" font-size="64" fill="${CREAM}" stroke="${ROTD}" stroke-width="2" paint-order="stroke">Schrööm</text>
 </svg>`;
 }
-module.exports={deckel,kamelle,glas,logo};
+function striche(n,seed=7){
+  const r=rnd(seed+n*13);let strokes='';const groups=[[88,100],[178,100]];
+  for(let i=0;i<Math.min(n,10);i++){
+    const g=Math.floor(i/5), k=i%5, [gx,gy]=groups[g];
+    if(k<4){const x=gx+k*15+(r()-.5)*3, y1=gy+(r()-.5)*6, y2=gy+92+(r()-.5)*8, bend=(r()-.5)*6;
+      strokes+=`<path d="M${x} ${y1} Q${x+bend} ${(y1+y2)/2} ${x+(r()-.5)*4} ${y2}" />`;}
+    else strokes+=`<path d="M${gx-12} ${gy+72+(r()-.5)*4} Q${gx+25} ${gy+50} ${gx+60} ${gy+22+(r()-.5)*4}" />`;
+  }
+  return `<g fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round">${strokes}</g>`;
+}
+module.exports={striche,deckel,kamelle,glas,logo};

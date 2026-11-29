@@ -30,12 +30,12 @@ Neben den Play-Knöpfen steht ein Kölsch, darüber laufen die Sekunden mit. Es 
 
 ## Grafiken
 
-Alle Grafiken sind illustriert im gleichen Stil. Die Deckel sind SVG, erzeugt mit `design-stil/stil.js` (`node design-stil/export.js`); Logo, Kölschglas und Kamelle sind freigestellte Illustrationen vom Bildmodell.
+Alle Grafiken sind illustriert im gleichen Stil und stammen vom Bildmodell (freigestellt). Die Deckel entstehen aus den leeren Vorlagen in `design-stil/vorlagen/` plus gezeichneten Schrööm: `node design-stil/export.js`.
 
 | Datei | Inhalt |
 | --- | --- |
-| `img/deckel-rot-0.svg` … `deckel-rot-10.svg` | roter Deckel mit 0 bis 10 Schrööm |
-| `img/deckel-lila-*.svg`, `img/deckel-gruen-*.svg` | lila und grüner Deckel |
+| `img/deckel-rot-0.webp` … `deckel-rot-10.webp` | roter Deckel mit 0 bis 10 Schrööm |
+| `img/deckel-lila-*.webp`, `img/deckel-gruen-*.webp` | lila und grüner Deckel |
 | `img/glas-0.webp` … `glas-9.webp` | Kölschstange von voll bis leer |
 | `img/kamelle.webp` | Kamell |
 | `img/logo.webp`, `logo-klein.webp`, `favicon.png`, `apple-touch-icon.png` | Logo und Icons |
