@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schrom</title>
-<link rel="icon" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#b3121f">
 <meta name="description" content="Kölsche Tön &amp; Schrööm: Songs hören, raten und Schrööm sammeln.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1010,12 +1010,12 @@ body.im-spiel .schrom-claim{display:none}
 .skip-kamelle img{width:34px;margin-left:-6px;filter:drop-shadow(0 1px 1px #0003)}
 .skip-kamelle b{margin-left:4px;font-size:13px}
 </style>
-<link rel="preload" as="image" href="img/logo-klein.webp">
+<link rel="preload" as="image" href="img/logo-klein.webp?v=2">
 </head>
 <body>
 <div class="topbar"><header class="schrom-header">
   <div class="brand header-accessible"><div class="logo"><h1 id="gameName"></h1></div><p class="header-subtitle">Kölsche Tön &amp; Schrööm</p></div>
-  <img class="schrom-logo" src="img/logo-klein.webp" width="240" height="201" alt="" aria-hidden="true">
+  <img class="schrom-logo" src="img/logo-klein.webp?v=2" width="240" height="201" alt="" aria-hidden="true">
   <div class="schrom-claim" aria-hidden="true">Kölsche Tön &amp; Schrööm</div>
   <nav class="nav header-actions" aria-label="Spielaktionen">
     <button class="ib" id="btnNew" style="display:none">Neues Spiel</button>
@@ -1706,7 +1706,7 @@ const glasUhr={ms:0,last:0,timer:null};
 const glasFrame=()=>Math.min(9,Math.floor(glasUhr.ms/kamelleLimit()*9));
 function setGlas(){
   const el=$("#cardGlas"); if(!el) return;
-  const src=`img/glas-${glasFrame()}.webp`; if(!String(el.src||"").endsWith(src)) el.src=src;
+  const src=`img/glas-${glasFrame()}.webp?v=2`; if(!String(el.src||"").endsWith(src)) el.src=src;
   const z=$("#uhrZeit");
   if(z){const t=game&&game.saidMs!=null?game.saidMs:glasUhr.ms, txt=`0:${String(Math.min(59,Math.floor(t/1000))).padStart(2,"0")}`; if(z.textContent!==txt) z.textContent=txt;}
   el.closest?.(".glas-uhr")?.classList.toggle("jesaat",!!game&&game.saidMs!=null);
@@ -1855,7 +1855,7 @@ function bindSpotifyBox(){
   const inb = $("#spIn"); if(inb) inb.onclick = spLogin;
 }
 function donationFooter(){
-  return `<footer class="donation-footer"><img class="donation-glas" src="img/glas-0.webp" alt="" width="14" height="40">Macht's Spaß? <button class="donation-button" id="donate">Spendier mir doch 'n lecker Kölsch!</button></footer>`;
+  return `<footer class="donation-footer"><img class="donation-glas" src="img/glas-0.webp?v=2" alt="" width="14" height="40">Macht's Spaß? <button class="donation-button" id="donate">Spendier mir doch 'n lecker Kölsch!</button></footer>`;
 }
 function donate(){
   if(DONATE_URL) window.open(DONATE_URL,"_blank","noopener");
@@ -1863,7 +1863,7 @@ function donate(){
 }
 
 function startGame(){
-  if(typeof Image!=="undefined") for(let i=0;i<10;i++) new Image().src=`img/glas-${i}.webp`;
+  if(typeof Image!=="undefined") for(let i=0;i<10;i++) new Image().src=`img/glas-${i}.webp?v=2`;
   unlockAudio(); spActivate();
   const names = setup.names.slice(0, setup.count).map(s=>s.trim()).filter(Boolean);
   const pool = shuffle(songs.filter(s=>s.enabled!==false && s.a && s.t && validYear(s.y)).map(s=>({...s,y:+s.y})));
@@ -1924,12 +1924,12 @@ function renderGame(){
         <div class="cardwrap" id="cardSlot">${face}</div>
         ${g.phase==="place"?anleitung(g):""}
         <div class="hoerbar">
-          ${g.phase==="place"?`<div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-${glasFrame()}.webp" alt=""></div>`:""}
+          ${g.phase==="place"?`<div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-${glasFrame()}.webp?v=2" alt=""></div>`:""}
           <div class="hoer-mitte">${g.phase==="place"?'<span class="uhr" id="uhrZeit" aria-label="Hörzeit">0:00</span>':""}<div class="controls"><button class="cbtn" id="pRestart" aria-label="Von vorn abspielen">↺</button><button class="play" id="pPlay" aria-label="Abspielen">▶︎</button><button class="cbtn" id="pNext" aria-label="Nächste Audioquelle">↻</button></div></div>
         </div>
         <div class="status" id="pStatus" role="status"></div>
         ${g.phase==="place"&&needsSay?(g.saidMs==null?'<button class="btn big said" id="said">Han ich jesaat!</button>':`<div class="said-done" role="status">✓ Nach ${sek(g.saidMs)} Sekunden gesagt</div>`):""}
-        ${g.phase!=="place"?"":g.saidMs==null||!needsSay?(g.deck.length?`<button class="kamelle-skip" id="skip" ${Pl.kamelle<KAMELLE_SKIP?"disabled":""} aria-label="Song überspringen, kostet ${KAMELLE_SKIP} Kamelle, ihr habt ${Pl.kamelle}"><span class="skip-kamelle">${[-14,9,-4,16,-10].slice(0,Math.min(Pl.kamelle,5)).map(d=>`<img src="img/kamelle.webp" alt="" style="transform:rotate(${d}deg)">`).join("")}${Pl.kamelle>5?`<b>${Pl.kamelle}</b>`:""}</span><span>Song überspringen <small>${Pl.kamelle} ${kamelleWort(Pl.kamelle)}, kostet ${KAMELLE_SKIP}</small></span></button>`:""):timeline?'<p class="einordnen-hinweis">Jetzt das Jahr unten im Zeitstrahl einordnen.</p>':'<button class="btn big" id="reveal">Aufdecken</button>'}
+        ${g.phase!=="place"?"":g.saidMs==null||!needsSay?(g.deck.length?`<button class="kamelle-skip" id="skip" ${Pl.kamelle<KAMELLE_SKIP?"disabled":""} aria-label="Song überspringen, kostet ${KAMELLE_SKIP} Kamelle, ihr habt ${Pl.kamelle}"><span class="skip-kamelle">${[-14,9,-4,16,-10].slice(0,Math.min(Pl.kamelle,5)).map(d=>`<img src="img/kamelle.webp?v=2" alt="" style="transform:rotate(${d}deg)">`).join("")}${Pl.kamelle>5?`<b>${Pl.kamelle}</b>`:""}</span><span>Song überspringen <small>${Pl.kamelle} ${kamelleWort(Pl.kamelle)}, kostet ${KAMELLE_SKIP}</small></span></button>`:""):timeline?'<p class="einordnen-hinweis">Jetzt das Jahr unten im Zeitstrahl einordnen.</p>':'<button class="btn big" id="reveal">Aufdecken</button>'}
         ${below}
       </div>
       <div>
