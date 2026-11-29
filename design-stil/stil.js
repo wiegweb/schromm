@@ -1,5 +1,7 @@
 // Stilisierte (illustrierte) Varianten der Schrom-Grafiken als SVG-Strings
 const INK='#2a3170', CREAM='#f4e7cc', EDGE='#d8c39b', ROT='#b3121f', ROTD='#7d0b14';
+// Lage der Glasabdrücke wie in den Fotovorlagen (x, y, Radius bei 300×300)
+const ABDRUECKE={rot:[[113,109,69],[181,185,69]],lila:[[104,107,61],[198,126,60],[141,194,66]],gruen:[[103,136,69],[193,160,68]]};
 const TEAM={rot:'#c0392b',lila:'#5b3c8f',gruen:'#2f6b45'};
 const rnd=(seed)=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
 
@@ -15,10 +17,10 @@ function abdruck(cx,cy,R,seed){
   const r=rnd(seed), dash=()=>Array.from({length:10},()=>Math.round(15+r()*60)+' '+Math.round(1+r()*7)).join(' ');
   const hof=`<path d="${wobble(cx,cy,R-5,r,4)}" fill="#c99a55" opacity=".06"/>`;
   const weich=`<path d="${wobble(cx,cy,R,r,3.5)}" fill="none" stroke="#c49352" stroke-width="9" opacity=".13"/>`;
-  const rand=`<path d="${wobble(cx,cy,R+1,r,3.2)}" fill="none" stroke="#a8742f" stroke-width="2.6" opacity=".45" stroke-dasharray="${dash()}" stroke-linecap="round"/>`;
+  const rand=`<path d="${wobble(cx,cy,R+1,r,3.2)}" fill="none" stroke="#a8742f" stroke-width="2.6" opacity=".34" stroke-dasharray="${dash()}" stroke-linecap="round"/>`;
   const rand2=`<path d="${wobble(cx,cy,R-2,r,3)}" fill="none" stroke="#b9884a" stroke-width="1.4" opacity=".35" stroke-dasharray="${dash()}"/>`;
   const a0=r()*Math.PI*2;let blasen='';
-  for(let i=0;i<10;i++){const t=a0+i*.06, rr=R-6-r()*4;blasen+=`<circle cx="${(cx+rr*Math.cos(t)).toFixed(1)}" cy="${(cy+rr*Math.sin(t)).toFixed(1)}" r="${(1.2+r()*2).toFixed(1)}" fill="none" stroke="#a8742f" stroke-width=".9" opacity=".4"/>`;}
+  for(let i=0;i<10;i++){const t=a0+i*.06, rr=R-6-r()*4;blasen+=`<circle cx="${(cx+rr*Math.cos(t)).toFixed(1)}" cy="${(cy+rr*Math.sin(t)).toFixed(1)}" r="${(1.2+r()*2).toFixed(1)}" fill="none" stroke="#a8742f" stroke-width=".9" opacity=".25"/>`;}
   return hof+weich+rand2+rand+blasen;
 }
 
@@ -46,7 +48,7 @@ function deckel(n,farbe='rot',seed=7){
 <circle cx="150" cy="150" r="141" fill="url(#dots)"/>
 <circle cx="150" cy="150" r="128" fill="none" stroke="${c}" stroke-width="7"/>
 <circle cx="150" cy="150" r="119" fill="none" stroke="${c}" stroke-width="2.5"/>
-${abdruck(122,112,68,seed+1)}${abdruck(182,190,66,seed+2)}
+${(ABDRUECKE[farbe]||ABDRUECKE.rot).map(([x,y,R],i)=>abdruck(x,y,R,seed+1+i)).join("")}
 <g fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round">${strokes}</g>
 </svg>`;
 }
