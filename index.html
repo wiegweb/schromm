@@ -1009,11 +1009,11 @@ body.im-spiel .schrom-claim{display:none}
 .skip-kamelle:empty{display:none}
 .skip-kamelle img{width:34px;margin-left:-6px;filter:drop-shadow(0 1px 1px #0003)}
 .skip-kamelle b{margin-left:4px;font-size:13px}
-.anleitung-box{margin:12px 0 4px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.anleitung-box{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
 .anleitung-box>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px;font:500 13px Barlow;color:var(--mut)}
 .anleitung-box>summary::-webkit-details-marker{display:none}
-.anleitung-box>summary::before{content:"˅";font-size:15px;line-height:1;position:relative;top:-2px}
-.anleitung-box[open]>summary::before{content:"˄";top:3px}
+.anleitung-box>summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.anleitung-box[open]>summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
 .anleitung-box[open]{padding-bottom:10px}
 .anleitung-box .anleitung{margin-top:0}
 </style>
@@ -1926,10 +1926,10 @@ function renderGame(){
   app.innerHTML=`
     <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${teamFarbe(i)} ${i===g.turn?"on":""}"><span class="deckel-wrap">${deckel(progressOf(p),schroem(progressOf(p)),i)}</span><b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}</span></div>`).join("")}</div>
     <div class="turn-heading"><h2>Team ${esc(Pl.name)} ist dran!</h2><span>${mode.label}</span></div>
+    ${g.phase==="place"?anleitung(g):""}
     <div class="stage">
       <div class="cardcol">
         <div class="cardwrap" id="cardSlot">${face}</div>
-        ${g.phase==="place"?anleitung(g):""}
         <div class="hoerbar">
           ${g.phase==="place"?`<div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-${glasFrame()}.webp?v=2" alt=""></div>`:""}
           <div class="hoer-mitte">${g.phase==="place"?'<span class="uhr" id="uhrZeit" aria-label="Hörzeit">0:00</span>':""}<div class="controls"><button class="cbtn" id="pRestart" aria-label="Von vorn abspielen">↺</button><button class="play" id="pPlay" aria-label="Abspielen">▶︎</button><button class="cbtn" id="pNext" aria-label="Nächste Audioquelle">↻</button></div></div>
