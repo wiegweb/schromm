@@ -30,18 +30,15 @@ Neben den Play-Knöpfen steht ein Kölsch, darüber laufen die Sekunden mit. Es 
 
 ## Grafiken
 
+Deckel, Kölschglas und Kamelle sind gezeichnete SVG-Grafiken, erzeugt mit `design-stil/stil.js` (`node design-stil/export.js`). Das Logo bleibt ein Foto.
+
 | Datei | Inhalt |
 | --- | --- |
-| `img/deckel-rot-0.webp` bis `deckel-rot-10.webp` | roter Deckel mit 0 bis 10 Schrööm |
-| `img/deckel-lila-0.webp` bis `deckel-lila-10.webp` | lila Deckel mit 0 bis 10 Schrööm |
-| `img/deckel-gruen-0.webp` bis `deckel-gruen-10.webp` | grüner Deckel mit 0 bis 10 Schrööm |
-
-Alle drei Deckel stammen aus leeren Vorlagen; die Striche wurden aus dem ersten Deckelsatz übertragen, damit sie bei allen Teams gleich aussehen.
-| `img/kamelle.webp` | Kamell |
-| `img/glas-0.webp` bis `glas-9.webp` | Kölschstange von voll bis leer |
-| `img/logo.webp`, `logo-klein.webp`, `favicon.png`, `apple-touch-icon.png` | Logo und Icons |
-
-Die Bilder wurden vor Grünhintergrund erzeugt und freigestellt.
+| `img/deckel-rot-0.svg` … `deckel-rot-10.svg` | roter Deckel mit 0 bis 10 Schrööm |
+| `img/deckel-lila-*.svg`, `img/deckel-gruen-*.svg` | lila und grüner Deckel |
+| `img/glas-0.svg` … `glas-9.svg` | Kölschstange von voll bis leer, Etikett mit Dom wie im Logo |
+| `img/kamelle.svg` | Kamell |
+| `img/logo.webp`, `logo-klein.webp`, `favicon.png`, `apple-touch-icon.png` | Logo und Icons (Foto) |
 
 ## Speicher
 

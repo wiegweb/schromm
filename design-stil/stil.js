@@ -3,8 +3,27 @@ const INK='#2a3170', CREAM='#f4e7cc', EDGE='#d8c39b', ROT='#b3121f', ROTD='#7d0b
 const TEAM={rot:'#c0392b',lila:'#5b3c8f',gruen:'#2f6b45'};
 const rnd=(seed)=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
 
+
+function wobble(cx,cy,R,r,amp,steps=72){
+  const ph=[r()*6,r()*6,r()*6];let d='';
+  for(let i=0;i<=steps;i++){const t=i/steps*Math.PI*2;
+    const rr=R+amp*(Math.sin(t*3+ph[0])*.5+Math.sin(t*5+ph[1])*.3+Math.sin(t*9+ph[2])*.2);
+    d+=(i?'L':'M')+(cx+rr*Math.cos(t)).toFixed(1)+' '+(cy+rr*Math.sin(t)).toFixed(1);}
+  return d+'Z';
+}
+function abdruck(cx,cy,R,seed){
+  const r=rnd(seed), dash=()=>Array.from({length:10},()=>Math.round(15+r()*60)+' '+Math.round(1+r()*7)).join(' ');
+  const hof=`<path d="${wobble(cx,cy,R-5,r,4)}" fill="#c99a55" opacity=".06"/>`;
+  const weich=`<path d="${wobble(cx,cy,R,r,3.5)}" fill="none" stroke="#c49352" stroke-width="9" opacity=".13"/>`;
+  const rand=`<path d="${wobble(cx,cy,R+1,r,3.2)}" fill="none" stroke="#a8742f" stroke-width="2.6" opacity=".45" stroke-dasharray="${dash()}" stroke-linecap="round"/>`;
+  const rand2=`<path d="${wobble(cx,cy,R-2,r,3)}" fill="none" stroke="#b9884a" stroke-width="1.4" opacity=".35" stroke-dasharray="${dash()}"/>`;
+  const a0=r()*Math.PI*2;let blasen='';
+  for(let i=0;i<10;i++){const t=a0+i*.06, rr=R-6-r()*4;blasen+=`<circle cx="${(cx+rr*Math.cos(t)).toFixed(1)}" cy="${(cy+rr*Math.sin(t)).toFixed(1)}" r="${(1.2+r()*2).toFixed(1)}" fill="none" stroke="#a8742f" stroke-width=".9" opacity=".4"/>`;}
+  return hof+weich+rand2+rand+blasen;
+}
+
 function deckel(n,farbe='rot',seed=7){
-  const r=rnd(seed+n*13), c=TEAM[farbe];
+  const r=rnd(seed+n*13), re=rnd(seed+99), c=TEAM[farbe];
   // Schrööm: Gruppen à 5, vier senkrecht + ein Querstrich
   let strokes='';
   const groups=[[88,100],[178,100]];
@@ -22,17 +41,12 @@ function deckel(n,farbe='rot',seed=7){
  <radialGradient id="p" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#fbf2de"/><stop offset=".75" stop-color="${CREAM}"/><stop offset="1" stop-color="#e6d0a6"/></radialGradient>
  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#c9a96e" opacity=".22"/></pattern>
 </defs>
-<circle cx="150" cy="150" r="146" fill="${EDGE}"/>
-<circle cx="150" cy="150" r="141" fill="url(#p)"/>
+<path d="${wobble(150,150,145,re,1.6,140)}" fill="${EDGE}"/>
+<path d="${wobble(150,150,140,re,1.2,140)}" fill="url(#p)"/>
 <circle cx="150" cy="150" r="141" fill="url(#dots)"/>
 <circle cx="150" cy="150" r="128" fill="none" stroke="${c}" stroke-width="7"/>
 <circle cx="150" cy="150" r="119" fill="none" stroke="${c}" stroke-width="2.5"/>
-<g fill="none" stroke="#b98d4a" stroke-linecap="round" opacity=".38">
- <circle cx="118" cy="118" r="52" stroke-width="5" stroke-dasharray="60 6 30 4 90 8"/>
- <circle cx="118" cy="118" r="48" stroke-width="1.5" opacity=".6"/>
- <circle cx="182" cy="180" r="52" stroke-width="5" stroke-dasharray="40 5 70 7 50 4"/>
- <circle cx="182" cy="180" r="48" stroke-width="1.5" opacity=".6"/>
-</g>
+${abdruck(122,112,68,seed+1)}${abdruck(182,190,66,seed+2)}
 <g fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round">${strokes}</g>
 </svg>`;
 }
@@ -69,7 +83,14 @@ ${beer}${foamRest}
 <rect x="11" y="${top}" width="38" height="${bottom-top}" rx="3" fill="url(#gl)" stroke="#9fb0b7" stroke-width="2"/>
 <path d="M11 ${bottom} h38 v10 q0 4 -4 4 h-30 q-4 0 -4 -4z" fill="#e6eef0" stroke="#9fb0b7" stroke-width="2"/>
 <rect x="15" y="${top+6}" width="4" height="${bottom-top-14}" rx="2" fill="#fff" opacity=".7"/>
-<g transform="translate(30 92)"><ellipse rx="13" ry="8.5" fill="${ROT}" stroke="${CREAM}" stroke-width="1.5"/><path d="M-4 -2 v-4 l1 -4 l1 4 v4 M1 -2 v-4 l1 -4 l1 4 v4" fill="${CREAM}"/><path d="M-9 -1.5 h18" stroke="${CREAM}" stroke-width="1"/><path d="M-8 3 q8 -2 16 0" stroke="${CREAM}" stroke-width="1.8" fill="none"/></g>
+<g transform="translate(30 96)">
+ <path d="M-3.5 -7 v-9 l1.75 -8 l1.75 8 v9z M1.75 -7 v-9 l1.75 -8 l1.75 8 v9z M-6 -7 v-5 h12 v5z M8 -7 v-12 M8 -16 h0" fill="${CREAM}" stroke="${ROTD}" stroke-width=".6"/>
+ <path d="M8.5 -7 v-13" stroke="${CREAM}" stroke-width="1.2"/><ellipse cx="8.5" cy="-15" rx="1.8" ry=".9" fill="${CREAM}"/>
+ <ellipse rx="14" ry="9" fill="${CREAM}" stroke="#c9a45c" stroke-width=".8"/>
+ <ellipse rx="12.2" ry="7.4" fill="${ROT}"/>
+ <path d="M-10 -2.2 Q0 -4.5 10 -2.2" fill="none" stroke="${CREAM}" stroke-width=".9"/>
+ <path d="M-7 3 c1 -3 3 -4 4 -2 c1 2 -1 3 0 1 c1 -2 2 -3 3 -1 c1 2 0 2 1 0 c1 -2 2 -2 3 0" fill="none" stroke="${CREAM}" stroke-width="1.3" stroke-linecap="round"/>
+</g>
 <rect x="41" y="${top+10}" width="2" height="${bottom-top-30}" rx="1" fill="#fff" opacity=".5"/>
 </svg>`;
 }
