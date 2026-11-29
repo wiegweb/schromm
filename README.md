@@ -34,7 +34,9 @@ Neben den Play-Knöpfen steht ein Kölsch. Jeder Song bringt ein volles Glas, da
 | --- | --- |
 | `img/deckel-0.webp` bis `deckel-10.webp` | roter Deckel mit 0 bis 10 Schrööm |
 | `img/deckel-lila-0.webp` bis `deckel-lila-10.webp` | lila Deckel mit 0 bis 10 Schrööm |
-| `img/deckel-gruen-0.webp` bis `deckel-gruen-10.webp` | grüner Deckel, Striche aus dem roten Satz übertragen |
+| `img/deckel-gruen-0.webp` bis `deckel-gruen-10.webp` | grüner Deckel mit 0 bis 10 Schrööm |
+
+Alle drei Deckel stammen aus leeren Vorlagen; die Striche wurden aus dem ersten Deckelsatz übertragen, damit sie bei allen Teams gleich aussehen.
 | `img/kamelle.webp` | Kamell |
 | `img/glas-0.webp` bis `glas-9.webp` | Kölschstange von voll bis leer |
 | `img/logo.webp`, `logo-klein.webp`, `icon.png` | Logo |
