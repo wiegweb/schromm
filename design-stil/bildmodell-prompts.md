@@ -1,35 +1,35 @@
-# Schrom: Prompts für illustrierte Grafiken
+# Schrööm: Prompts für alle Grafiken
 
-Ziel: detailliert, aber gezeichnet statt fotografiert. Alle Bilder im gleichen Stil, damit sie zusammenpassen.
+Stil wie die eingebauten Grafiken (Logo, Kölschglas, Kamelle): illustriert, Siebdruck-Optik, nicht fotografisch.
 
 ## Stil-Block (an jeden Prompt anhängen)
 
-> Detailed vector illustration in the style of a vintage 1950s German beer label and screen print. Clean confident outlines, flat color areas with subtle paper grain and light halftone shading, no photorealism, no 3D render, no lens effects. Limited palette: carmine red #b3121f, dark red #7d0b14, warm cream #f4e7cc, ink navy #2a3170, beer gold #f2b632, pale glass grey #c9d4d8. Centered, front view, generous margin, isolated on a flat pure green #00ff00 background, no shadow on the background, no text unless specified.
+> Detailed vintage screen-print illustration in the style of a 1950s German beer label. Confident dark-red outlines, flat color areas with visible halftone dot shading and subtle paper grain, no photorealism, no 3D render. Limited palette: carmine red #c1121f, dark red #7d0b14, warm cream #f6e3c2, beer gold #f2b632, thin gold accent #c9a04a. Centered, front view, generous margin, isolated on a flat pure green #00ff00 background, no shadow on the background.
 
-## 1. Deckel (je Teamfarbe einmal, leer)
+## 1. Logo (jetzt mit „Schrööm“)
 
-> A round cardboard beer coaster seen from directly above. Cream paper with slightly worn deckled edge, a printed double ring border in {carmine red #b3121f | violet #5b3c8f | bottle green #2f6b45}, two overlapping faint brown ring stains from glasses. Empty center, no tally marks, no logo. + Stil-Block
+> Oval badge logo with a deckled cream paper rim and a thin gold inner line, carmine red field. Upper half: detailed cream silhouette of the Cologne skyline along the Rhine — the two-spired gothic cathedral in the center, Great St. Martin church and old town houses on the left, the TV tower and the arched Hohenzollern railway bridge on the right, halftone clouds in the sky, the river with a few wave lines. Lower half: a cream inner oval line and the word "Schrööm" in a bold retro brush script with a dark red drop shadow and a swash underline from the last letter. The word must be spelled exactly S-c-h-r-ö-ö-m with two umlaut dots on both o's. + Stil-Block
 
-Die Striche (Schrööm) setzt die App weiter selbst darauf, damit alle drei Farben gleich aussehen.
+Tipp: Bildmodelle verlieren oft die Umlaut-Punkte. Wenn es nicht klappt, das Logo ohne Wort erzeugen („leave the lower oval empty, no text“) und mir schicken, dann setze ich den Schriftzug passend in die App.
 
-## 2. Schrööm (optional, falls gezeichnet statt übertragen)
+## 2. Kölschglas, 10 Füllstände (vorhanden)
 
-> Transparent overlay: hand-drawn tally marks with a navy ballpoint pen, drawn as a confident illustration with tapered strokes. Two groups: four vertical strokes crossed by one diagonal, then the same again (10 marks total). Arranged for a 300×300 square, marks in the middle area only. + Stil-Block
+> A sheet of 10 identical tall straight cylindrical Kölsch glasses (Stange, 0.2 l) in one row, evenly spaced, same size and baseline. From left to right the beer level drops in equal steps: first glass full with a thick white foam crown above the rim, last glass empty with only a few foam traces at the bottom. Each glass has a small red oval label with a cream cathedral skyline silhouette, no letters. Golden beer with rising bubbles, two vertical cream highlight stripes on the glass. + Stil-Block
 
-## 3. Kölschglas, 10 Füllstände
+## 3. Kamelle (vorhanden)
 
-> A sheet of 10 identical tall straight cylindrical Kölsch glasses (Stange, 0.2 l) in one row, evenly spaced, same size and position. From left to right the beer level drops in equal steps: first glass full with a thick white foam crown above the rim, last glass empty with only a few foam traces at the bottom. Each glass has a small red oval label with a cream city skyline silhouette, no letters. Golden beer with a few drawn bubbles, glass shown with two simple white highlight stripes. + Stil-Block
+> A single wrapped hard candy seen from the front: round cream candy with six red spiral stripes and a white gloss highlight, twisted red wrapper ends with a cream inner edge and a few fold lines. + Stil-Block
 
-## 4. Kamelle
+## 4. Bierdeckel (optional, jetzt als SVG gezeichnet)
 
-> A single wrapped hard candy seen from the front: round cream candy with six red spiral stripes, twisted red wrapper ends with a cream edge stripe and a few fold lines, small white highlight. + Stil-Block
+> A round cardboard beer coaster seen from directly above, cream paper with a slightly worn deckled edge, a printed double ring border in {carmine red #c1121f | violet #5b3c8f | bottle green #2f6b45}. {Two overlapping | Three overlapping} soft brown ring stains from glasses, irregular tide lines with small gaps and tiny bubble marks. Empty center, no tally marks, no text. + Stil-Block
 
-## 5. Logo
+Rot und Grün mit zwei Abdrücken, Lila mit drei (wie die bisherigen Vorlagen). Die Schrööm setzt die App selbst darauf.
 
-> Oval badge logo: cream outer rim with a thin gold line, carmine red field, a cream silhouette of the Cologne skyline on top (two-spired gothic cathedral, TV tower, arched railway bridge), and below a cream inner oval line. The word "Schrom" in a bold retro brush script with a dark red outline. + Stil-Block (Text hier erlaubt)
+## 5. Schrööm-Striche (optional)
 
-Hinweis: Den Schriftzug am besten danach prüfen; Bildmodelle verschreiben Wörter oft. Notfalls ohne Text erzeugen und den Schriftzug in der App setzen.
+> Transparent overlay: hand-drawn tally marks with a navy ballpoint pen as a confident illustration with tapered strokes. Two groups of five (four vertical strokes crossed by one diagonal). + Stil-Block
 
 ## Weiterverarbeitung
 
-Grüner Hintergrund wird wie bisher freigestellt. Glas-Sheet in 10 Einzelbilder schneiden (`glas-0` voll bis `glas-9` leer), Deckel als `deckel-rot-0`, `deckel-lila-0`, `deckel-gruen-0`.
+Grüner Hintergrund wird freigestellt. Glas-Reihe wird in 10 Einzelbilder geschnitten (voll bis leer).

@@ -1,4 +1,4 @@
-// Stilisierte (illustrierte) Varianten der Schrom-Grafiken als SVG-Strings
+// Stilisierte (illustrierte) Varianten der Schrööm-Grafiken als SVG-Strings
 const INK='#2a3170', CREAM='#f4e7cc', EDGE='#d8c39b', ROT='#b3121f', ROTD='#7d0b14';
 // Lage der Glasabdrücke wie in den Fotovorlagen (x, y, Radius bei 300×300)
 const ABDRUECKE={rot:[[113,109,69],[181,185,69]],lila:[[104,107,61],[198,126,60],[141,194,66]],gruen:[[103,136,69],[193,160,68]]};
@@ -110,7 +110,7 @@ function logo(){
  <path d="M60 92 Q160 84 262 96 v5 Q160 90 60 98z"/>
 </g>
 <path d="M218 96 Q240 60 262 96 M226 96 v-16 M234 96 v-24 M242 96 v-26 M250 96 v-22 M256 96 v-12" fill="none" stroke="${CREAM}" stroke-width="2.5"/>
-<text x="160" y="152" text-anchor="middle" font-family="Lobster, 'Brush Script MT', cursive" font-size="64" fill="${CREAM}" stroke="${ROTD}" stroke-width="2" paint-order="stroke">Schrom</text>
+<text x="160" y="152" text-anchor="middle" font-family="Lobster, 'Brush Script MT', cursive" font-size="64" fill="${CREAM}" stroke="${ROTD}" stroke-width="2" paint-order="stroke">Schrööm</text>
 </svg>`;
 }
 module.exports={deckel,kamelle,glas,logo};

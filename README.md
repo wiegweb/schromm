@@ -1,8 +1,8 @@
-# Schrom
+# Schrööm
 
 Kölsche Tön & Schrööm
 
-Kölsches Musikspiel für 1 bis 6 Teams. Jedes Team hat einen Bierdeckel: Team 1 rot, Team 2 lila, Team 3 grün (danach im Wechsel). Jeder Treffer ist ein Schrom (Strich), mehrere sind Schrööm. Wer zuerst 10 Schrööm hat, gewinnt.
+Kölsches Musikspiel für 1 bis 6 Teams. Jedes Team hat einen Bierdeckel: Team 1 rot, Team 2 lila, Team 3 grün (danach im Wechsel). Jeder Treffer ist ein Schrööm (Strich). Wer zuerst 10 Schrööm hat, gewinnt.
 
 Statische Website: alles liegt in `index.html` plus Grafiken in `img/`.
 

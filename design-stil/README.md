@@ -1,6 +1,6 @@
 # Stilvergleich: Foto oder Illustration
 
-Vorschau, wie Schrom mit gezeichneten statt fotografierten Grafiken aussehen würde. Nicht Teil der App.
+Vorschau, wie Schrööm mit gezeichneten statt fotografierten Grafiken aussehen würde. Nicht Teil der App.
 
 - `vergleich.png`: Logo, Deckel, Glas und Kamelle nebeneinander
 - `app-vergleich.png`: Spielbildschirm links mit Fotos, rechts illustriert
