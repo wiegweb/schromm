@@ -2024,7 +2024,7 @@ function kamelleCheck(vorher){
 function anleitung(g){
   const m=roundMode(), was=m.fields.length===2?"Interpret und Titel":m.fields.map(k=>FIELD_NAMES[k]).join(" und ");
   const tun=!m.fields.length?"Das Jahr schnell im Zeitstrahl einordnen!"
-    :`${was} laut nennen,<br>dann schnell auf „Han ich jesaat!“ tippen!${m.timeline?"<br>Danach das Jahr einordnen.":""}`;
+    :`${was} laut nennen,<br>dann schnell auf „Han ich jesaat!“ tippen!${m.timeline?"<br>DANACH erst das Jahr einordnen.":""}`;
   const loesung=m.timeline?"Lösung: einordnen":"Lösung: „Aufdecken“";
   return `<details class="anleitung-box" id="anleitung" ${g.anleitungZu?"":"open"}><summary>So geht's</summary><p class="anleitung">${tun}</p><p class="anleitung-klein">Seid ihr fertig, bevor das Kölsch leer ist, und ist alles richtig (${loesung}), gibt's 1 Kamelle. ${KAMELLE_SKIP} Kamelle überspringen einen Song, wenn ihr euch unsicher seid.</p></details>`;
 }
