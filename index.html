@@ -1229,7 +1229,7 @@ const store = {
     const key="sr_"+k, own=localStorage.getItem(key);
     if(own!==null) return JSON.parse(own);
     const tr=localStorage.getItem("tr_"+k);
-    if(tr!==null && !/^sp_/.test(k)){ localStorage.setItem(key,tr); return JSON.parse(tr); }
+    if(tr!==null && !/sp_(tok|verifier)/.test(k)){ localStorage.setItem(key,tr); return JSON.parse(tr); }
     // Import only game preferences and song lists from the former app, never login tokens.
     if(["kh_songs_v2","kh_songs_ver","kh_setup3","kh_setup"].includes(k)){
       const old=localStorage.getItem(k); if(old!==null){ localStorage.setItem(key,old); return JSON.parse(old); }
